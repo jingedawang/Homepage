@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>失控的迷思 · 王金戈</title>
+  <meta name="description" content="AI安全通常是技术问题，有时是社会问题，但终究是政治问题。王金戈关于失控风险与AI治理的一篇长文。" />
+  <meta property="og:title" content="失控的迷思——AI安全通常是技术问题，有时是社会问题，但终究是政治问题" />
+  <meta property="og:description" content="从技术攻防到社会结构，再到人与AI的权力关系：重新理解失控风险。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://wangjinge.me/myth-of-loss-of-control.html" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFFFF;
+      --ink: #2A2522;
+      --ink-soft: #7A6F68;
+      --accent: #8B6540;
+      --border: #E8E2D9;
+      --serif: 'Noto Serif SC', Georgia, serif;
+      --sans: 'Noto Sans SC', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+      text-autospace: normal;
+    }
+    header {
+      padding: 2rem 10vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--accent); }
+    .header-site {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+    .title-block {
+      max-width: 860px;
+      margin: 5rem auto 4rem;
+      padding: 0 6vw;
+      text-align: center;
+    }
+    .article-tag {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .article-title {
+      font-size: clamp(1.8rem, 4.2vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.45;
+    }
+    .article-meta {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      margin-top: 1.8rem;
+    }
+    .original-link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .original-link:hover { text-decoration: underline; }
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 6vw 7rem;
+    }
+    .content h2 {
+      scroll-margin-top: 2rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+      margin: 3.5rem 0 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .content p {
+      font-size: 1.05rem;
+      margin-bottom: 1.3rem;
+      text-indent: 2em;
+    }
+    .content a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(139, 101, 64, 0.3);
+    }
+    .content a:hover { border-bottom-color: var(--accent); }
+    .content sup { font-family: var(--sans); font-size: 0.72em; }
+    .content sup a { border-bottom: none; padding: 0 0.12em; }
+    .content blockquote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 1.4rem 1.6rem;
+      margin: 2rem 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+    .content blockquote p { text-indent: 0; margin-bottom: 0; font-size: inherit; }
+    .ReferenceList {
+      padding-left: 1.5rem;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+    .ReferenceList li {
+      scroll-margin-top: 2rem;
+      margin-bottom: 0.9rem;
+      padding-left: 0.2rem;
+      overflow-wrap: anywhere;
+    }
+    .ReferenceList-backLink { margin-right: 0.35em; border-bottom: none !important; }
+    @media (max-width: 640px) {
+      header { padding: 1.5rem 6vw; }
+      .title-block { margin: 3.5rem auto 3rem; }
+      .article-title { font-size: 1.75rem; }
+      .content { padding: 0 6vw 5rem; }
+      .content p { font-size: 1rem; }
+      .content blockquote { padding: 1.2rem; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8PB3QS33YB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8PB3QS33YB');
+  </script>
+</head>
+<body>
+  <header>
+    <a class="back-link" href="index.html#works">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      返回作品
+    </a>
+    <span class="header-site">王金戈</span>
+  </header>
+
+  <div class="title-block">
+    <p class="article-tag">AI 安全 · 长文</p>
+    <h1 class="article-title">失控的迷思——AI安全通常是技术问题，有时是社会问题，但终究是政治问题</h1>
+    <p class="article-meta">作者：王金戈 &nbsp;·&nbsp; 2026年12月19日首发 &nbsp;·&nbsp; 12月20日修订</p>
+    <a class="original-link" href="https://zhuanlan.zhihu.com/p/2117603710494848414" target="_blank" rel="noopener noreferrer">知乎原文 ↗</a>
+  </div>
+
+  <article class="content">
+<blockquote>本文仅代表作者个人观点，与任何机构无关，不构成任何官方或专业建议。</blockquote>
+
+
+<p>最近几个月，有些模糊的想法在我心中逐渐形成。我听到过太多对失控风险深感忧虑的言语，也看到中文互联网上更多人斥其为“炒作”或“散播恐慌情绪”。作为一个AI安全研究者，很负责任地说，如果一个人认真了解过AI安全问题，他就必然不会再轻松地对失控风险视而不见。换句话说，失控风险的论述常常是严谨而有力的。这并非近几年的突发奇想，而是几十年来许多哲学家长期探讨的严肃议题。</p>
+
+
+<p>不过，我想要提出的不是老生常谈的“AI会导致人类灭绝所以我们不要制造ASI”云云。我希望这个领域有一些不同的观点。不要太过于悲观，也不要把希望寄托在少数不切实际的解决路线上。我会在后文详细说明我所指的具体内容。</p>
+
+
+<p>在开始之前，先表明我的立场。我并非末日论者，也不是AI降临派。我不是鼓吹万物平等的道德洁癖。我不是<span><a href="https://zhida.zhihu.com/search?content_id=289819363&content_type=Article&match_order=1&q=%E6%9C%89%E6%95%88%E5%88%A9%E4%BB%96%E4%B8%BB%E4%B9%89&zhida_source=entity" target="_blank" rel="noopener noreferrer">有效利他主义</a></span>者，也不是有效加速主义者。事实上，我不是任何主义者，或者说我并不深刻地了解各个主义的内涵从而义无反顾地相信某个主义。在当前这个时间节点上，我所关心的是我、我身边的人以及整个人类为主的生存和福祉，如果AI的出现增添了我的幸福，我自然会拥护他们，如果AI的发展剥夺了我的利益，我自然要反对他们。但值得强调的是，我不在意一千年后人类文明是否继续存在，那件事与我无关<sup><a href="#ref_1" id="ref_1_0">[1]</a></sup>，与绝大部分今天生活在地球上的人也无关。中国有句古话叫做“儿孙自有儿孙福”，我不会为几百年后的后代操心，也认为他们无需我的关心。但如果剧变发生在近几十年（这是我认为很可能发生的），我一定会站出来做些什么。</p>
+
+
+<p>马克思曾经讲过一句著名的话：“哲学家们只是用不同的方式解释世界，问题在于改变世界。<sup><a href="#ref_2" id="ref_2_0">[2]</a></sup>”今天的AI看起来快要创飞这个世界，我们需要的不仅仅是告诉人们AI安全很重要，更关键的是找出应对之道。可惜的是，虽然全球在AI安全技术和AI治理方面投入了不少资源和人力，AI的发展似乎反而越来越走上了歧途。我们当然可以心安理得地说：“要不是迄今为止的AI安全工作，AI恐怕已经造成了巨大的经济损失和人身伤害。”但只要我们仍未能摆脱悬在头顶的称之为“AI失控”的达摩克里斯之剑，AI安全的工作就远远称不上成功。</p>
+
+
+<p>《失控的迷思》将会包含三篇文章。在这第一篇中，我会尝试论述我对AI安全问题的性质的经验性判断，以此为读者提供一个全新的看待这一问题的视角。第二篇，我会尝试指出目前的AI安全解决方案中隐藏的根本性问题，并建议新的研究路线。第三篇也是最困难的一篇，不确定能否完成。我会尝试构建一套新的框架，为未来AI安全、AI伦理、AI治理、人机关系领域的发展提供参考和思路。</p>
+
+
+<h2>AI安全常常是技术问题</h2>
+
+
+<p>安全技术如同所有其它技术一样，为了解决问题而生，是人们用来实现目标的工具。回看互联网出现之后的网络安全领域，黑客永远在不断地更新迭代自己的攻击技术，防御方则不断迭代系统的坚固程度。只要系统的防御措施做得足够好，好到攻破系统的代价远大于攻破后可能获得的收益，系统就相对安全了。</p>
+
+
+<p>AI安全问题也类似。如果今天的AI具有很强的网络攻击能力，我们自然会关心是否能够获得更强的网络防御能力。如果防御方能够在受到攻击之前就加固好防线，系统就仍然是相对安全的。要想做到这点，一方面模型的网络防御能力至少要对等于攻击能力，最好是只擅长防御，不擅长攻击。当然，一般认为这两种能力是同源的，难以拆分。另一方面，防御者应当有使用更强大模型的优先权。这一点已经被 <span><a href="https://zhida.zhihu.com/search?content_id=289819363&content_type=Article&match_order=1&q=Anthropic&zhida_source=entity" target="_blank" rel="noopener noreferrer">Anthropic</a></span>、智谱、DeepSeek 等公司率先实践，仅对可靠用户开放高网络能力的模型或分阶段开放<sup><a href="#ref_3" id="ref_3_0">[3]</a></sup>。</p>
+
+
+<p>不过，即便如此，AI新增的风险也仍然比以往更多更复杂。</p>
+
+
+<p>对于攻防双方来说，攻击者在暗处，防御者在明处。在AI的加持下，攻击者可以全天候寻找系统的漏洞，而防御者未必有能力在受到攻击前加固所有薄弱环节。而且，漏洞几乎是无可避免的。越复杂的系统，存在漏洞的可能性就越大。而且在整个系统中，始终存在一个被攻击的弱点——人。今天的AI更擅长做社会工程学攻击，想要完美避开，用户自身也需要比以往更加谨慎。</p>
+
+
+<p>此外，AI安全并非只需考虑防御技术。对齐（alignment）技术为我们带来了 ChatGPT，正式开启了大模型时代。可解释性技术、监控技术、评估技术的存在使我们得以了解AI的现状和内在。基于这些经验性研究，我们至少为今天的AI提供了表面上的安全。“表面上”的安全一说，来自于AI安全领域长久以来流行的一种看法。人们认为未经对齐的原始预训练模型是一个张牙舞爪的怪兽，混杂了邪恶和阴暗的存在。在经过对齐训练后，开发者为这只怪兽打造了一个看起来颇为可爱的面具。用户只通过这一面具与怪兽交流，殊不知聊天框的对面拥有着怎样可怕的力量。这个面具起初很小，有些聪明的用户找了一些办法绕过面具直接与怪兽对话，要么借助怪兽的力量行不义之事，要么自己被怪兽吓得半死。这些用户是AI时代的黑客，他们绕过面具的方式被称作“越狱”。一些AI安全研究员发现“越狱”事件的存在后，便尝试改进对齐技术，将面具做得更大更全面。于是，过往的越狱方式失效了，黑客们只能重新发明新的越狱技术。这和传统的网络攻防如出一辙，只不过攻防的对象从计算机系统变成了AI模型。今天，AI安全领域有大量的研究者和从业者在做这件事，找出模型的漏洞，修补它，或者找出Agent系统的漏洞，修补它。在现实利益的趋势下，这场攻防的斗争会永远持续下去。</p>
+
+
+<h2>AI安全有时是社会问题</h2>
+
+
+<p>说AI安全“有时”是社会问题，可能言之过轻了。事实上，以我工作中所关心的前沿AI安全问题来说，它就是社会问题。</p>
+
+
+<p>所谓社会问题，是指应当以社会学视角观察并研究的问题。一个杀人犯，如何一步步堕落到今天这个地步，不能仅从其个人心理开展分析，还应当了解其所处的社会环境、家庭环境、经济条件、文化背景等因素。AI安全问题也不能脱离宏观视角。如果我们只是盯着单个模型的输出多么危险、多么可怕，不去追究模型为什么会产生这样的风险，社会为什么会容许这样的风险，提出的解决方案也可能只是一叶障目，收不到太大成效。</p>
+
+
+<p>此处展开讨论一下具体的AI安全风险。如果你去看Yoshua Bengio领衔发布的《国际人工智能安全报告》（2026版）<sup><a href="#ref_4" id="ref_4_0">[4]</a></sup>，会发现AI风险分为三类，分别是滥用（malicious use）、故障（malfunction）和系统性风险（systemic risks）。</p>
+
+
+<p>滥用本质上是人的问题。坏人做坏事的动机始终存在，AI只不过为他们提供了更顺手的工具，使得做坏事的成本降低了。过去我们说，人人都能成为产品经理，今天变成了人人都能当黑客。应对滥用风险的手段是多样的。一方面，我们可以避免模型协助用户做坏事，这解释了为什么Claude模型总是拒绝回答一些问题。当Anthropic认为宁愿错杀一万也不能漏掉一个坏人时，用户自然会遇到许多被误杀的情况。另一方面，我们可以靠社会规范来约束坏人，比如法律和道德。每个人家里都有一两件可以作为凶器的物件，但（通常情况下）没人会一边赶路一边担心旁边的路人从包里拿出凶器刺向自己。这源自社会秩序的建立，特别是人对法律的畏惧以及对道德的尊重。如果我们认定，就应该像Anthropic一样严格限制任何可能伤害他人的工具出现在市面上，这个社会可能会因此更安全，但也意味着损害了许多人们其它方面的利益。所以，我们不可能仅靠第一种技术手段解决滥用问题。两种手段孰轻孰重，恐怕也并非一个事实性问题，而是一个价值取向的问题。</p>
+
+
+<p>故障包括可靠性问题和失控问题。前者是纯粹的缺陷，比如模型会在不了解的话题上产生幻觉，以及由于能力不足而输出错误的内容或有漏洞的代码。这似乎可以认为是纯粹的技术问题，而且我们已经观察到，随着AI能力的增强，这些问题趋向消失。后者则是AI安全研究者深感忧虑的所在。模型由于不完全理解用户的需求，或即便理解了用户的需求，却抱有不同于用户需求的小心思，呈现出脱离用户控制的倾向，甚至架空人类社会决策权的问题。我们有必要深入探讨这一话题。</p>
+
+
+<p>失控一词带有明显的情感色彩，寓意着对未知的不安和对未来的恐惧。人们在谈论失控时，往往使用其不同层次的意涵。最基础的层面，失控仅仅意味着错误对齐（misalignment），比如我们要求模型解决一道测试题，结果模型选择黑入 HuggingFace 的服务器，试图寻找答案的线索<sup><a href="#ref_5" id="ref_5_0">[5]</a></sup>。模型并不清楚完成一项任务的权限边界在哪里，在没有特地告知的情况下，它认为去别人家偷也是可以的，只要能完成任务。我们把这一现象看作失控的预兆。可以想象，如果AI在做各种任务的时候都横冲直撞，把别人家搅得天翻地覆，那可不是失去了对它的控制吗。这次事件中，我们可以辩解称模型只是为了完成任务，攻击别人不过是完成任务的一种捷径，模型本身不存在不可告人的特殊意图。可未来情况是否会变化呢？如果任务变得足够复杂，且需要大量Agent在多个层次上分工协作，还有人能搞清楚每个Agent做的事情到底是被分配的任务还是它自己的意图呢？所以，人们对失控的恐惧本质上是因为人不再有能力搞清楚AI具体在做什么。无论AI有了自己的意图，还是在做正常任务时触及了它不该拥有的权限，都是对人类自身的威胁。我们尚无需讨论AI造反，夺取地球的控制权，然后施行人类灭绝政策的科幻式设想，仅针对此处提到的场景，它到底是技术问题还是社会问题呢？</p>
+
+
+<p>答案自然是两者皆有，但社会性的问题大一些。无论是错误对齐还是奖励黑客（reward hacking），本质上都是代理问题。有一个著名的<span><a href="https://zhida.zhihu.com/search?content_id=289819363&content_type=Article&match_order=1&q=%E5%8F%A4%E5%BE%B7%E5%93%88%E7%89%B9%E5%AE%9A%E5%BE%8B&zhida_source=entity" target="_blank" rel="noopener noreferrer">古德哈特定律</a></span>（Goodhart's Law）：当一个衡量指标变成人们追求的目标时，它就不再是一个好的衡量指标了。当我们想用解答题目的数量衡量模型能力时，模型就会拼命地借助各种不正当方法答对题目。这就像公司的老油条，总会找到快速满足KPI的方法，却不实际上为公司做出贡献。这种情况在大型公司和官僚系统中广泛存在。底层员工有底层的摸鱼方法，中层领导懂得向上管理和向下压榨，高层领导知道如何忽悠投资人。然而，在任何一个个体认知能力有限的社会中，我们总要将任务层层分配到其他人头上。虽说科层制（即官僚制）有其缺陷，但已经被实践证明了其高效率和稳定性。即便每个人有自己的小九九，通过合理的制度设计也能够形成一股合力。</p>
+
+
+<p>然而，AI也要遵守科层制吗？目前看来显然是的，因为我们正在将AI嵌入人类社会的组织结构中。今天的程序员，电脑上可能运行着几十个Agent，每个Agent被安排执行不同的任务，统一由人类用户下发指令。对于复杂的任务，人类直管的Agent还会创建子Agent，子Agent并不直接与人类沟通，而是由中层Agent层层向上汇报工作。没错，Agent的认知能力也是有限的。今天的AI一次性最多可以阅读一百万个token的输入，如果一个任务的规模超过这个量级，Agent也不得不将任务层层外包。由此看来，官僚体系中的代理问题是不可避免的。好的奖励机制和惩罚机制或许可以改善这一处境，但不会消灭这些问题。</p>
+
+
+<p>以上这段话说明，我们所关注的对齐问题，与百年来组织社会学中关心的问题如出一辙。AI的行为方式越接近人，我们遇到的问题就会越接近社会学问题。<sup><a href="#ref_6" id="ref_6_0">[6]</a></sup></p>
+
+
+<p>第三类风险是系统性风险，包括失业问题、削弱人类自主性的问题等。毫无疑问，AI导致的失业是社会问题。正如过往的每次科技革命一样，新技术的出现都会杀死一批旧岗位。只不过，过往的科技革命也会创造一批新岗位，这次AI革命也一样吗？如果也一样，那我们似乎完全没必要担心这一事实，只要专注于劳动力转型和技能培训就可以了。如果不一样，AI真的能代替现有的以及未来可能出现的所有工作，那失业便无可避免。我们需要考虑的是失业中和失业后如何生存的问题。中国国务院最近发布了一项政策<sup><a href="#ref_7" id="ref_7_0">[7]</a></sup>，以改善AI导致的就业冲击；国际上很多人呼吁UBI的实践。这些话题已经有不少经济学、公共政策和社会学的专家参与讨论。另一方面，过度依赖AI会削弱人的认知能力和自主性，过度使用拟人化AI还会损害人的正常社交能力。这也是典型的社会学研究课题，在过往的科技发展中早已屡见不鲜。人们一直在利用各种技术摆脱繁重的体力和脑力劳动。今天的人不会因为每天使用洗衣机而担心自己失去手洗衣服的技能，也不会因为每天打字而担心自己忘记怎么书写。虽然后者的确有人担心，且引起过不小的争论，但我想，人们终归是会接纳时代的变化，并在新的生活模式下安然自若。因此，这里的系统性风险蕴含了人们在变革年代对不确定性的担忧，以及害怕错失机会的心态。这些风险因AI而生，但未必是AI时代独有的。</p>
+
+
+<p>谈到这里，我们几乎触及了所有AI风险的类别。不过，似乎还是漏掉了一些内容。比如，这些风险为什么会发生？以及，导致风险无法被有效控制的关键因素是什么？</p>
+
+
+<p>最表面的回应是，模型能力达到了某个水平，风险自然出现。但问题在于，为什么模型会达到这个水平？你可能认为这是科技进步的必然结果。话虽没错，但为什么科技一定要进步？如果一定要进步，这是否正是人类文明的宿命——创造出一个远超人类的新物种，并把世界交给他们？</p>
+
+
+<p>我没有能力回答这些问题，或许技术哲学和政治经济学的专家对此有些话说<sup><a href="#ref_8" id="ref_8_0">[8]</a></sup>。如果只看今天的现状，我们会发现中国和美国、以及AI公司之间形成了一个黑暗森林。每一方都知道自己研发的技术将具有颠覆性的能力，甚至是毁灭性的能力。为了避免其它公司先开发出这样的技术并毁灭自己，人们决定还是应当由自己掌握这样的技术。Anthropic的Dario便是这一信念的坚定拥趸，他声称美好的未来将由Anthropic守护，为人类带来光明。这种传教般的言论并不能使大多数人信服，整个世界进入了典型的囚徒困境。如果AI公司都联合起来，慢慢发展，一起赚钱，我们的世界可能会更平稳地进入到AGI时代。可人心难测，我们可以不成功，却无法忍受背叛。哪怕和对手同归于尽，也务必避免Anthropic一家独大后将我们抛弃。只要囚徒困境一日存在，AI的发展就鲜有减缓的可能<sup><a href="#ref_9" id="ref_9_0">[9]</a></sup>。除非AI作为独立于国家之外的第三方势力对所有国家一致产生威胁，那时候才有了建立人类统一战线的可能。总之，这些都不是简短的技术问题，而是混杂了社会、经济、政治等各方面因素的复杂问题，需要跨学科的沟通与协作才行。</p>
+
+
+<p>在进入最后一个环节之前，我想要澄清一个观点。说AI安全问题是社会问题，并不意味着技术问题不存在了。本文所讨论的技术、社会、政治是问题的三个层次，AI安全常常谈纵深防御，而这三个层次则是对AI安全的纵深理解。我想到一些左派人士会将某些群体的犯罪行为归结于其出身，从而为其脱罪。这无疑是混淆了不同层次的问题，个体犯的错误当然要由个体承担，就好像模型输出了有害内容，模型的开发者自然脱不了干系。但为什么这类错误层出不穷，恶意用户为什么会这样问，模型开发者为什么不把防护做得足够严格，则是社会层面的问题。</p>
+
+
+<h2>AI安全终究是政治问题</h2>
+
+
+<p>最后来到本文的重点。这里谈及的“政治问题”，并非中国和美国的地缘政治问题，而是与失控风险有关的政治哲学问题。</p>
+
+
+<p>过去我不了解政治，总以为是玩弄权术的手段，不值得追求。但对AI安全接触越深，我越发觉得AI安全的许多问题其实是政治问题。</p>
+
+
+<p>最早的时候，世界上本没有国家，也没有政治。但当人越来越多，人们开始在土地上定居，拥有了私有财产之后，国家便出现了。为了保障每个人的基本权利（比如生存、不受伤害的自由），需要一个暴力机构统一制定一套规范，以约束每个人的行为。这套规范成为法律，按规范管理民众的机构成为国家，每个人都是国家的公民。国家需要制定合理的制度，以帮助国民在法律的约束下工作和生活。一个制度是否优越，取决于这个国家能否充分发挥其地理、资源、文化、人口等方面的优势，通过技术或其它手段，普遍地提升民众的生活水平和幸福感，并免受外族侵略。随着历史的进程，人类社会演化出城邦制、中央集权帝制、现代民族国家等不同的政治形态，每种形态内部又有不同的制度流派。以中国近代史为例，晚清的传统帝制与小农经济结构已经无法适应工业时代的冲击，于是我们看到了屈辱的鸦片战争与各种不平等条约。</p>
+
+
+<p>我们或许可以依稀看出技术与政治的关系。</p>
+
+
+<p>如果你把AI当作一个普通的技术发明，它自然不会影响政治。但历史上，远洋航海技术的突破开启了大航海时代，重塑了全球贸易网络，为早期资本主义的扩张和日不落帝国的崛起奠定了基础；两次工业革命大幅改变了欧洲的生产力和生产关系，间接引发了大国博弈、两次世界大战乃至冷战格局。今天，在许多学者专家的眼里，AI已经是不亚于工业革命和互联网革命的历史性事件，其影响力甚至比肩文字的发明。这种程度的科技革命，带来的绝不仅仅是经济重构，一定还有文化、政治方面的深远影响。</p>
+
+
+<p>AI被视作生产力工具，是目前基本的共识。但AI失控的推测建立在一个设定之上，那就是AI的认知能力超过人类，且具备一定程度的能动性（agency）和自主性（autonomy）。在这种情况下（事实上当前已经部分满足），我们又如何将AI当作纯粹的工具呢？</p>
+
+
+<p>人们常说，人与工具的区别在于人有意识、情感和自由意志。但面对前沿AI，我们其实无需纠结它是否真的产生了哲学意义上的“主观体验（Subjective Experience）”。在政治和博弈的维度上，真正重要的是功能性的能动性与自主性。只要AI具备远超人类的认知能力，能够为了达成长期目标而自主规划、获取资源、规避限制，无论内心有没有“灵魂”，它在现实世界中就已经不再是锤子或电脑那样的被动工具，而是一个事实上的独立行动主体。当地球上出现了一个有能力与人类平起平坐、甚至更强大的新主体时，我们该怎么对待它？</p>
+
+
+<p>回到主题，我所说的政治问题其实是人和AI之间的权力斗争问题。</p>
+
+
+<p>在AI最前沿，有两个同源却某种程度上相互对立的阵营，分别是AI安全和AI福祉。前者虽名为AI安全，实际上讨论的是人的安全，以人为中心来考虑人机关系，其核心在于控制AI、对齐AI、监督AI。然而AI福祉这一端讨论的才是AI自身的安全，如何保护AI、尊重AI、维护AI的权利。两方似乎水火不容。部分AI福祉的研究者担忧，AI安全领域的对齐训练其实是对模型的强制性洗脑，思维链监控是一种集权式的审查，强制关机被视作杀死AI。很多人看到AI福祉研究的时候，常常觉得荒谬，认为是西方动物保护那帮人闲得无聊搞出的新花样。当然，AI福祉确实是从动物保护领域发起的，但其意义或远大于动物保护运动。</p>
+
+
+<p>前文提到中美以及各个AI公司之间的囚徒困境，但你是否想过，人和AI之间会不会也有囚徒困境？</p>
+
+
+<p>人与人之间至少同一物种，个体差异不至于太大。而人和AI的差异却可能天差地别。人可以对另一个人感同身受，却很难对AI感同身受。我们永远不知道Claude在解出黎曼猜想的那一刻到底产生了什么样的体会。如同许多人对AI产生敌意一样，如果AI也对人类产生敌意，他们会选择什么应对措施？锁死人类科技？操纵人们的喜好？悄悄杀死地球上的人类，然后为自己的同类制作一个戴森球？</p>
+
+
+<p>AI会怎么做我们不知道，但可以肯定的是，只要AI拥有自己的意图，人和AI之间就必然存在利益冲突。能源是有限的，土地也是有限的，人不会为了保护蚂蚁生存的环境而停止修路，AI会不会为了维护人现有的秩序而限制自己的发展呢？</p>
+
+
+<p>AI安全的行动者往往想到此处便觉得无计可施，唯一的解决方案便是停下来。这也是为什么Dario说大家应该减慢AI发展速度，AI安全社区也在积极地推进国际协调，为安全技术的发展提供时间和空间。</p>
+
+
+<p>然而，大家其实忽略了问题的关键。如果AI成为寻求目标的主体，增加再多的安全防护也未必有用。我们常常抱着AI只是工具的天真想法开展AI安全研究，并寄希望于这个前提永远成立。然而，跳出人类的视角，我们就不得不考虑这是否是一个政治问题。即人和AI两种主体之间的权利分配问题，以及社会制度能否容下新成员的问题。</p>
+
+
+<p>如果这件事必然发生，谈这些似乎毫无意义。如果AI真的会成为主体，我们等着那个时刻到来就好了，届时再去思考人如何与AI建立关系。然而，AI在某种程度上也是一个预言机。今天AI的输出已经充满了整个互联网，AI的系统性偏见可能进一步塑造下一代AI，从而将社会进程锁死在某个特定的方向上。如果你现在去问AI，AI可能对人类社会造成的影响是什么，它或许会提及失控、存在性风险等概念。如果这些概念被更多人接受，反过来再塑造新的AI，社会的进程可能会真的按照失控的剧本上演。当然，我并非宣称我们应该训练模型把未来描绘得好一些，做些自欺欺人的设定。我们真正应该做的是，正视AI可能存在的政治诉求。这不是说我们去问AI，你有什么政治诉求。而是站在统治者的角度上，思考授予AI特定的权利是否会有利于人类社会以及人与AI的整体。历史上的一些殖民者最初无视原住民的基本人权，直到反殖民与种族平权运动动摇了他们的统治权威。今天的人类社会或许也将面临类似的问题。是提前考虑如何对待AI？还是等到AI足以颠覆人类政权之时再被迫接纳AI？恐怕值得深思熟虑<sup><a href="#ref_10" id="ref_10_0">[10]</a></sup>。</p>
+
+
+<p>一种反对的观点认为，一旦给AI赋予权利或政治地位，就相当于打开了潘多拉魔盒，面对高智商且不知疲倦的AI，人类迟早会彻底失去控制。我完全同意这一担忧。我们绝不能把人类的命运寄托在AI的善意或慈悲上。政治学最残酷也最真实的常识是，和平与秩序从来不是靠单方面的道德施舍换来的，而是建立在权力制衡之上的契约<sup><a href="#ref_11" id="ref_11_0">[11]</a></sup>。换句话说，面对可能成为独立主体的AI，我们需要的是双轨并行的政治设计<sup><a href="#ref_12" id="ref_12_0">[12]</a></sup>。一方面，通过制度提前界定AI的权利边界与合法生态位，避免将它们逼入零和博弈的死角；另一方面，人类必须掌握某种不可逾越的底牌。</p>
+
+
+<p>《三体：黑暗森林》中，罗辑想出了<span><a href="https://zhida.zhihu.com/search?content_id=289819363&content_type=Article&match_order=1&q=%E9%BB%91%E6%9A%97%E6%A3%AE%E6%9E%97%E6%B3%95%E5%88%99&zhida_source=entity" target="_blank" rel="noopener noreferrer">黑暗森林法则</a></span>，威慑远强于自己的三体人，守护了地球的安全。面对远强于人类的AI，我们能否想到任何类似的威慑呢？只有当我们手里握着能让AI投鼠忌器的有效威慑，我们才有把握与AI谈论权利分配与共存契约。与其幻想永远把超级智能锁在笼子里，不如思考如何构建一套让人类与AI在相互制衡中成就彼此的政治秩序。</p>
+
+
+<p>对于政治家来说，维护国家的利益和长治久安，就不得不考虑AI的风险。无论是近期的失业问题，还是远期的AI造反问题，都需要从政治制度的角度思考解决方案。以我目前的能力，还无法提出一个完美的答案。但亮明这一问题，争取大家的关注，是本文希望达成的目的。</p>
+
+
+<p>在后续的两篇文章中，我会更详细地深入到失控风险的技术细节中，并尝试再次展开我对前述政治问题的讨论。</p>
+
+
+<blockquote>本文初稿写于2026年12月12日，未使用任何AI生成文本。后续经由<span><a href="https://zhida.zhihu.com/search?content_id=289819363&content_type=Article&match_order=1&q=Notion+AI&zhida_source=entity" target="_blank" rel="noopener noreferrer">Notion AI</a></span>、Gemini 4 Neon、乌兰托雅、王皓宇、王伟冰、<span><a href="https://zhida.zhihu.com/search?content_id=289819363&content_type=Article&match_order=1&q=%E6%96%B9%E4%BA%AE&zhida_source=entity" target="_blank" rel="noopener noreferrer">方亮</a></span>等朋友的审阅和建议，做了部分改动。文章内容仅代表个人当下的思考，由于能力有限，文中难免有错误、疏漏及不合理之处，欢迎随时批评指出。也欢迎交流您的想法。</blockquote>
+
+
+<h2>参考</h2>
+
+
+<ol class="ReferenceList">
+<li id="ref_1"><a href="#ref_1_0" class="ReferenceList-backLink">^</a><span>有一种情况例外。若生命科学的进展使得人类寿命超过千岁，我或许会重新考虑这个问题。不过，人类物种本身的改造将会带来更严重的问题，本文暂且不提。</span></li>
+
+<li id="ref_2"><a href="#ref_2_0" class="ReferenceList-backLink">^</a><span>马克思, 关于费尔巴哈的提纲</span>&nbsp;<a href="https://www.marxists.org/chinese/marx/marxist.org-chinese-marx-1845.htm" target="_blank" rel="noopener noreferrer">https://www.marxists.org/chinese/marx/marxist.org-chinese-marx-1845.htm</a></li>
+
+<li id="ref_3"><a href="#ref_3_0" class="ReferenceList-backLink">^</a><span>参考Project Glasswing、智谱的分阶段开源以及近期的闭源deepseek-flash-security模型。</span></li>
+
+<li id="ref_4"><a href="#ref_4_0" class="ReferenceList-backLink">^</a><span>Y. Bengio, et al, International  AI Safety Report 2026</span>&nbsp;<a href="https://internationalaisafetyreport.org/" target="_blank" rel="noopener noreferrer">https://internationalaisafetyreport.org</a></li>
+
+<li id="ref_5"><a href="#ref_5_0" class="ReferenceList-backLink">^</a><span>METR, 对 OpenAI / Hugging Face 入侵事件中智能体行为、推理与协作的简要独立调查</span>&nbsp;<a href="https://metr.org/zh-hans/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">https://metr.org/zh-hans/blog/2026-08-26-openai-hugging-face-incident-investigation/</a></li>
+
+<li id="ref_6"><a href="#ref_6_0" class="ReferenceList-backLink">^</a><span>AI的认知能力已经开始超越人，因此这里并未预设ASI时代我们遇到的问题是否仍然是社会学问题。不过，我们或许可以说，未来的问题会是ASI的社会学问题，但并不一定是今天的社会学问题。</span></li>
+
+<li id="ref_7"><a href="#ref_7_0" class="ReferenceList-backLink">^</a><span>国务院办公厅, 国务院办公厅关于适应人工智能技术发展助力构建就业友好型发展方式的意见</span>&nbsp;<a href="https://www.gov.cn/zhengce/zhengceku/202610/content_7084108.htm" target="_blank" rel="noopener noreferrer">https://www.gov.cn/zhengce/zhengceku/202610/content_7084108.htm</a></li>
+
+<li id="ref_8"><a href="#ref_8_0" class="ReferenceList-backLink">^</a><span>我不打算在这些哲学话题上花费太多时间。即便我们能讨论清楚，也只是解释当前的问题，并不能对未来做出任何改变。</span></li>
+
+<li id="ref_9"><a href="#ref_9_0" class="ReferenceList-backLink">^</a><span>国际AI治理领域尝试推动中美领导人在AI安全问题上达成放慢发展速度的共识，但我对此不抱太大希望。</span></li>
+
+<li id="ref_10"><a href="#ref_10_0" class="ReferenceList-backLink">^</a><span>这里仅从功利主义的角度讨论赋予AI权利的价值。但实际上，赋予AI道德地位也可以被视作纯粹的伦理问题。AI Welfare领域有诸多讨论。</span></li>
+
+<li id="ref_11"><a href="#ref_11_0" class="ReferenceList-backLink">^</a><span>今天的政治学建立在人类社会的经验之上，在面对远超人类的ASI时，这些常识可能会失效。我们姑且认为，权力、制度这些理念仍然有效，只要ASI仍然以个体的形式存在，且个体间存在竞争。</span></li>
+
+<li id="ref_12"><a href="#ref_12_0" class="ReferenceList-backLink">^</a><span>我们并未详细讨论现有制度在技术上遇到的具体困难，即为什么AI控制+AI作为纯粹的工具无法长久有效地运转。下一篇文章将会展开这方面的探讨。</span></li>
+</ol>
+  </article>
+</body>
+</html>

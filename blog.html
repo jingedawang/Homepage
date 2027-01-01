@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博客 · 王金戈</title>
+  <meta name="description" content="王金戈的博客：AI 安全、科技与人文，以及讲座和创作。" />
+  <link rel="icon" href="favicon.ico" />
+  <meta property="og:title" content="博客 · 王金戈" />
+  <meta property="og:description" content="文章、讲座与创作，按时间由近及远。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wangjinge.me/blog.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFFFF;
+      --ink: #2A2522;
+      --ink-soft: #7A6F68;
+      --accent: #8B6540;
+      --border: #E8E2D9;
+      --serif: 'Noto Serif SC', Georgia, serif;
+      --sans: 'Noto Sans SC', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-autospace: normal;
+    }
+    ::selection { background: rgba(139, 101, 64, 0.25); }
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(247, 244, 239, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 6vw;
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+    .nav-logo:hover { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10rem 6vw 4rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-sub {
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+    .blog-list {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 6vw 7rem;
+    }
+    .post {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 28px;
+      gap: 1.5rem;
+      align-items: start;
+      padding: 2rem 1.5rem;
+      color: inherit;
+      text-decoration: none;
+      border-top: 1px solid var(--border);
+      transition: background 0.2s, padding-left 0.2s;
+    }
+    .post:last-child { border-bottom: 1px solid var(--border); }
+    .post:hover { background: rgba(255, 255, 255, 0.55); padding-left: 1.8rem; }
+    .post-date {
+      padding-top: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .post-tag {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      margin-bottom: 0.45rem;
+    }
+    .post-title {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 0.55rem;
+    }
+    .post-subtitle {
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 0.55rem;
+    }
+    .post-desc {
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+    .post-arrow {
+      color: var(--accent);
+      padding-top: 0.2rem;
+      transition: transform 0.2s;
+    }
+    .post:hover .post-arrow { transform: translateX(4px); }
+    footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 6vw;
+      border-top: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 5vw; }
+      .nav-links { gap: 1rem; }
+      .hero { padding: 8rem 6vw 3rem; }
+      .blog-list { padding-bottom: 5rem; }
+      .post {
+        grid-template-columns: minmax(0, 1fr) 20px;
+        gap: 0.8rem;
+        padding: 1.6rem 0.5rem;
+      }
+      .post:hover { padding-left: 0.8rem; }
+      .post-date { grid-column: 1 / -1; padding-top: 0; }
+      .post-content { grid-column: 1; }
+      .post-arrow { grid-column: 2; grid-row: 2; }
+      .post-title { font-size: 1.2rem; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8PB3QS33YB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8PB3QS33YB');
+  </script>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">王金戈</a>
+      <ul class="nav-links">
+        <li><a class="active" href="blog.html">博客</a></li>
+        <li><a href="poems.html">诗</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">BLOG · 写作与分享</p>
+    <h1>博客</h1>
+    <p class="hero-sub">文章、讲座与创作，按时间由近及远。</p>
+  </header>
+
+  <main class="blog-list">
+    <a class="post" href="myth-of-loss-of-control.html">
+      <time class="post-date" datetime="2026-12-19">2026.12.19</time>
+      <div class="post-content">
+        <span class="post-tag">AI 安全 · 长文</span>
+        <h2 class="post-title">失控的迷思</h2>
+        <p class="post-subtitle">AI安全通常是技术问题，有时是社会问题，但终究是政治问题</p>
+        <p class="post-desc">从技术攻防到社会结构，再到人与 AI 的权力关系，重新理解失控风险的三个层次。</p>
+      </div>
+      <span class="post-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="post" href="tomorrows-crash.html">
+      <time class="post-date" datetime="2026-10-25">2026.10.25</time>
+      <div class="post-content">
+        <span class="post-tag">讲座 · AI 安全</span>
+        <h2 class="post-title">明日的「事故」？</h2>
+        <p class="post-subtitle">AI 与近未来危机</p>
+        <p class="post-desc">北京中间美术馆展览「事故」闭幕讲座，讨论风险如何被识别与应对，以及现有安全措施的局限。</p>
+      </div>
+      <span class="post-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="post" href="longtan-trilogy.html">
+      <time class="post-date" datetime="2026-08-11">2026.08.11</time>
+      <div class="post-content">
+        <span class="post-tag">系列讲座 · 龙潭 AI 十日谈</span>
+        <h2 class="post-title">龙潭 AI 十日谈 · AI 安全三部曲</h2>
+        <p class="post-desc">从个人价值到文明风险，再到前沿治理——三夜围炉追问。谁说了都不算，意味着每个人都算数。</p>
+      </div>
+      <span class="post-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="post" href="first-crisis.html">
+      <time class="post-date" datetime="2024-03">2024.03</time>
+      <div class="post-content">
+        <span class="post-tag">科幻短篇</span>
+        <h2 class="post-title">第一次危机</h2>
+        <p class="post-desc">如果 AI 真的拥有了自我意识，它会怎么选择？一个关于觉醒、自由与告别的故事。</p>
+      </div>
+      <span class="post-arrow" aria-hidden="true">→</span>
+    </a>
+  </main>
+
+  <footer>王金戈 · Jinge Wang</footer>
+</body>
+</html>
